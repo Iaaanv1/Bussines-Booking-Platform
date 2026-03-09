@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IAN BOOK — Premium Booking Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════
+   IAN BOOK — Ultra Premium · White · Gold · Electric Blue
+═══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#04040A;
+  --ink2:#07070F;
+  --surface:#0C0C18;
+  --border:rgba(255,255,255,.09);
+  --muted:rgba(255,255,255,.4);
+  --text:#FFFFFF;
+  --gold:#D4AF37;
+  --gold2:#FFD966;
+  --gold-rgb:212,175,55;
+  --blue:#007FFF;
+  --blue2:#3DA9FF;
+  --blue-rgb:0,127,255;
+  --r:14px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--text);overflow-x:hidden;line-height:1.6;cursor:none}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.1}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ── Custom Cursor ── */
+#cursor{position:fixed;width:12px;height:12px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s,background .2s;mix-blend-mode:difference;top:0;left:0}
+#cursor.big{width:44px;height:44px;opacity:.5;background:var(--blue2)}
+#cursor.blue{background:var(--blue2)}
+
+/* ── Noise ── */
+#noise{position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9998}
+
+/* ── Pages ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block;animation:fadeIn .5s var(--ease)}
+
+/* ── Animations ── */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideL{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideR{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.4)}50%{box-shadow:0 0 0 14px rgba(212,175,55,0)}}
+@keyframes rotateSpin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.au{animation:fadeUp .7s var(--ease) both}
+.au2{animation:fadeUp .7s var(--ease) .15s both}
+.au3{animation:fadeUp .7s var(--ease) .3s both}
+.au4{animation:fadeUp .7s var(--ease) .45s both}
+.sl{animation:slideL .6s var(--ease) both}
+.sr{animation:slideR .6s var(--ease) both}
+.sc{animation:scaleIn .5s var(--ease) both}
+
+/* ── Glass / Surface ── */
+.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--r)}
+.glass:hover{border-color:rgba(0,127,255,.18)}
+.surface{background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
+.card-lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card-lift:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(0,127,255,.15)}
+
+/* ── Nav ── */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 52px;height:72px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-color .4s}
+.topnav.scrolled{background:rgba(4,4,10,.9);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,127,255,.15)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.logo-badge{width:36px;height:36px;background:linear-gradient(135deg,rgba(212,175,55,.15),rgba(0,127,255,.1));border:1.5px solid rgba(212,175,55,.4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);transition:all .3s;box-shadow:0 0 16px rgba(212,175,55,.2)}
+.logo-badge:hover{box-shadow:0 0 24px rgba(212,175,55,.4)}
+.logo-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.1em;color:#fff}
+.logo-name span{color:var(--gold)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s,text-shadow .2s;letter-spacing:.3px}
+.nav-links a:hover{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.3)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+
+/* ── Buttons ── */
+.btn{font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;border:none;cursor:none;border-radius:9px;display:inline-flex;align-items:center;gap:8px;transition:all .3s var(--ease);letter-spacing:.3px;padding:13px 26px;white-space:nowrap;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .2s}
+.btn:hover::after{background:rgba(255,255,255,.06)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0800;font-weight:700;box-shadow:0 4px 20px rgba(212,175,55,.25)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(212,175,55,.45);filter:brightness(1.08)}
+.btn-blue{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:700;box-shadow:0 4px 20px rgba(0,127,255,.25)}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,127,255,.45);filter:brightness(1.08)}
+.btn-outline{background:transparent;border:1.5px solid rgba(0,127,255,.5);color:var(--blue2)}
+.btn-outline:hover{background:rgba(0,127,255,.1);border-color:var(--blue2);box-shadow:0 0 20px rgba(0,127,255,.2)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--border);color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-danger{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#ef4444}
+.btn-danger:hover{background:rgba(239,68,68,.2)}
+.btn-success{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.25);color:#4ade80}
+.btn-success:hover{background:rgba(74,222,128,.16)}
+.btn-lg{padding:17px 44px;font-size:16px;border-radius:11px}
+.btn-sm{padding:8px 16px;font-size:13px;border-radius:7px}
+.btn-icon{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%}
+
+/* ── Inputs ── */
+.inp{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:9px;color:#fff;font-family:'Outfit',sans-serif;font-size:15px;padding:13px 16px;width:100%;outline:none;transition:border-color .25s,background .25s,box-shadow .25s}
+.inp:focus{border-color:var(--blue);background:rgba(0,127,255,.04);box-shadow:0 0 0 3px rgba(0,127,255,.1)}
+.inp::placeholder{color:rgba(255,255,255,.22)}
+.inp-label{font-size:11px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:7px}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.5px}
+.badge-confirmed{background:rgba(74,222,128,.1);color:#4ade80;border:1px solid rgba(74,222,128,.25)}
+.badge-pending{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.25)}
+.badge-cancelled{background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.25)}
+
+/* ── Hero ── */
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue2);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:linear-gradient(90deg,var(--blue),var(--blue2));box-shadow:0 0 8px rgba(0,127,255,.6)}
+
+/* ── Marquee ── */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0}
+.marquee-inner{display:flex;animation:marquee 28s linear infinite;width:max-content}
+.marquee-item{padding:0 36px;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;color:rgba(255,255,255,.12);white-space:nowrap}
+.marquee-item .dot{color:rgba(0,127,255,.5)}
+
+/* ── Search ── */
+.search-wrap{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:100px;padding:0 20px;transition:border-color .25s,box-shadow .25s}
+.search-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,127,255,.1)}
+.search-wrap input{background:none;border:none;outline:none;color:#fff;font-family:'Outfit',sans-serif;font-size:15px;padding:14px 0;flex:1}
+.search-wrap input::placeholder{color:rgba(255,255,255,.22)}
+
+/* ── Divider ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,127,255,.3),rgba(212,175,55,.25),transparent);margin:0}
+
+/* ── Calendar ── */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-hdr{text-align:center;font-size:11px;font-weight:600;color:rgba(255,255,255,.25);letter-spacing:.5px;padding:6px 0}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s var(--ease);border:1px solid transparent}
+.cal-day.avail{background:rgba(0,127,255,.08);border-color:rgba(0,127,255,.25);color:var(--blue2)}
+.cal-day.avail:hover{background:rgba(0,127,255,.18);transform:scale(1.12);box-shadow:0 0 12px rgba(0,127,255,.2)}
+.cal-day.sel{background:linear-gradient(135deg,var(--gold),var(--gold2))!important;color:#0a0800!important;font-weight:700;border-color:var(--gold);box-shadow:0 4px 16px rgba(212,175,55,.4)}
+.cal-day.past{color:rgba(255,255,255,.15);cursor:not-allowed}
+.cal-day.today{border-color:rgba(0,127,255,.6);color:var(--blue2);font-weight:600}
+.cal-day.empty{cursor:default}
+
+/* ── Time Slots ── */
+.slot{padding:10px;border-radius:7px;border:1.5px solid rgba(255,255,255,.08);cursor:pointer;font-size:13px;font-weight:500;text-align:center;transition:all .2s;user-select:none}
+.slot:hover{border-color:var(--blue);color:var(--blue2);box-shadow:0 0 10px rgba(0,127,255,.2)}
+.slot.sel{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0800;border-color:var(--gold);font-weight:700;box-shadow:0 4px 16px rgba(212,175,55,.35)}
+.slot.taken{opacity:.25;cursor:not-allowed;text-decoration:line-through}
+
+/* ── Steps ── */
+.steps{display:flex;align-items:center;gap:0;margin-bottom:36px}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:all .3s;flex-shrink:0}
+.step-dot.done{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0800}
+.step-dot.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0800;animation:pulse 2s infinite;box-shadow:0 0 20px rgba(0,127,255,.2)}
+.step-dot.future{background:rgba(255,255,255,.08);color:rgba(255,255,255,.3)}
+.step-line{flex:1;height:1px;background:rgba(255,255,255,.07)}
+.step-line.done{background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.step-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.step-lbl{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.step-lbl.active{color:var(--gold)}
+
+/* ── Sidebar ── */
+.sidebar{width:256px;background:#06060E;border-right:1px solid var(--border);padding:24px 14px;display:flex;flex-direction:column;gap:2px;min-height:100vh;flex-shrink:0}
+.s-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:500;color:rgba(255,255,255,.5);border:none;background:none;width:100%;text-align:left;transition:all .2s var(--ease);letter-spacing:.2px;font-family:'Outfit',sans-serif}
+.s-item:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.85)}
+.s-item.active{background:rgba(0,127,255,.1);color:var(--blue2);border-left:2px solid var(--blue)}
+.s-section{font-size:10px;font-weight:600;letter-spacing:1.5px;color:rgba(255,255,255,.18);text-transform:uppercase;padding:16px 14px 6px}
+
+/* ── Modal ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .3s ease}
+.modal{background:#0A0A16;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:44px;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;animation:scaleIn .35s var(--ease);position:relative}
+.modal::-webkit-scrollbar{width:4px}
+.modal-x{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.07);border:none;color:rgba(255,255,255,.5);width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:17px;font-family:'Outfit',sans-serif}
+.modal-x:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* ── Admin layout ── */
+.admin-layout{display:flex;min-height:100vh}
+.admin-main{flex:1;padding:48px;overflow-y:auto;max-width:calc(100vw - 256px)}
+
+/* ── Tables ── */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:12px 18px;text-align:left;font-size:11px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.data-table td{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.data-table tr:hover td{background:rgba(255,255,255,.02)}
+.table-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border)}
+
+/* ── Gallery ── */
+.gallery-track{display:flex;gap:16px;overflow-x:auto;padding:4px 0 16px;scroll-snap-type:x mandatory;cursor:grab}
+.gallery-track:active{cursor:grabbing}
+.gallery-track::-webkit-scrollbar{height:4px}
+.gallery-slide{flex:0 0 300px;scroll-snap-align:start;border-radius:16px;overflow:hidden;aspect-ratio:4/5}
+.gallery-slide img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.gallery-slide:hover img{transform:scale(1.05)}
+
+/* ── Stat orb ── */
+.stat-orb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:28px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--border);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.stat-orb::before{content:'';position:absolute;width:100px;height:100px;background:radial-gradient(circle,rgba(212,175,55,.1) 0%,rgba(0,127,255,.05) 50%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.stat-orb:hover{border-color:rgba(212,175,55,.25);box-shadow:0 0 24px rgba(212,175,55,.08)}
+
+/* ── Biz card ── */
+.biz-card{border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid var(--border);background:var(--surface);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.biz-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(0,127,255,.2)}
+
+/* ── URL bar ── */
+.url-bar{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:6px 16px 6px 10px;font-family:monospace;font-size:12px;color:rgba(255,255,255,.4)}
+.url-bar .slug{color:var(--gold);font-weight:600}
+.url-bar .path{color:var(--blue2);font-weight:600}
+
+/* ── Display / Typography utils ── */
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;line-height:.95}
+.serif{font-family:'Playfair Display',serif}
+.gold{color:var(--gold)}
+.blue{color:var(--blue2)}
+.muted{color:rgba(255,255,255,.4)}
+.glow-text{text-shadow:0 0 60px rgba(212,175,55,.3),0 0 120px rgba(0,127,255,.1)}
+
+/* ── Progress bar ── */
+.progress-bar{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:3px;transition:width 1s var(--ease)}
+
+/* ── Loading spinner ── */
+.spinner{display:inline-block;animation:rotateSpin 1s linear infinite;font-size:18px}
+
+/* ── Review slider ── */
+.review-panel{position:relative;min-height:220px}
+.review-item{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:all .5s var(--ease);pointer-events:none}
+.review-item.active{opacity:1;transform:translateY(0);pointer-events:auto;position:relative}
+
+/* ── Scroll indicator ── */
+.scroll-ind{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;animation:float 2.5s ease-in-out infinite}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(0,127,255,.6),transparent)}
+
+/* ── Color presets grid ── */
+.preset-swatch{border-radius:14px;padding:16px;cursor:pointer;border:2px solid transparent;transition:all .2s;display:flex;flex-direction:column;gap:10px;align-items:center;background:rgba(255,255,255,.03)}
+.preset-swatch:hover{border-color:rgba(255,255,255,.2)}
+.preset-swatch.active-preset{border-color:rgba(255,255,255,.5)}
+
+@media(max-width:900px){
+  .topnav{padding:0 24px}
+  .hide-sm{display:none!important}
+  .admin-main{padding:24px;max-width:100vw}
+  .sidebar{width:200px}
+  .gallery-slide{flex:0 0 220px}
+}
+@media(max-width:640px){
+  .topnav{padding:0 16px}
+  .modal{padding:28px 20px}
+  .sidebar{display:none}
+  .admin-layout{flex-direction:column}
+  .admin-main{max-width:100vw;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="noise"></div>
+
+<!-- ═══════════════════ HOME PAGE ═══════════════════ -->
+<div id="page-home" class="page active">
+  <!-- NAV -->
+  <nav class="topnav" id="homeNav">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="logo-badge">i</div>
+      <span class="logo-name">IAN <span>BOOK</span></span>
+    </div>
+    <ul class="nav-links hide-sm">
+      <li><a href="#sec-businesses" onclick="scrollTo('sec-businesses')">Negocios</a></li>
+      <li><a href="#sec-cats">Categorías</a></li>
+    </ul>
+    <div class="nav-cta">
+      <!-- hidden admin trigger: triple-click logo -->
+    </div>
+  </nav>
+
+  <!-- HERO SLIDER -->
+  <div id="heroSlider" style="position:relative;height:100vh;overflow:hidden;display:flex;align-items:flex-end">
+    <div id="heroSliderBg" style="position:absolute;inset:0"></div>
+    <div id="heroSliderGrad" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(4,4,10,1) 0%,rgba(4,4,10,.5) 55%,transparent 100%)"></div>
+    <div id="heroSliderGlow" style="position:absolute;inset:0"></div>
+    <!-- Slider dots -->
+    <div id="heroDots" style="position:absolute;right:48px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:10"></div>
+    <!-- Content -->
+    <div id="heroContent" style="position:relative;z-index:5;padding:0 64px 90px;width:100%;max-width:1300px;margin:0 auto"></div>
+    <!-- Biz name tag -->
+    <div id="heroTag" style="position:absolute;top:110px;right:64px;z-index:5;text-align:right"></div>
+    <!-- Scroll indicator -->
+    <div class="scroll-ind" style="z-index:5">
+      <div class="scroll-line"></div>
+      <span style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);text-transform:uppercase">Scroll</span>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner" id="marqueeInner"></div>
+  </div>
+
+  <!-- BUSINESSES -->
+  <section id="sec-businesses" style="padding:100px 64px;max-width:1400px;margin:0 auto">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;flex-wrap:wrap;gap:24px">
+      <div>
+        <p class="hero-eyebrow" style="margin-bottom:14px">· Negocios en la plataforma</p>
+        <h2 class="serif" style="font-size:clamp(34px,4vw,54px)">Descubre <em>tu</em><br/>próxima experiencia</h2>
+      </div>
+      <div class="search-wrap" style="width:320px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="bizSearch" placeholder="Buscar nombre o categoría..." oninput="filterBiz(this.value)"/>
+      </div>
+    </div>
+    <div id="bizGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="sec-cats" style="padding:20px 64px 120px;max-width:1400px;margin:0 auto">
+    <div class="divider" style="margin-bottom:80px"></div>
+    <p class="hero-eyebrow" style="justify-content:center;margin-bottom:16px">· Para cada tipo de negocio</p>
+    <h2 class="serif" style="font-size:clamp(30px,3.5vw,48px);text-align:center;margin-bottom:52px">Una plataforma <em>universal</em></h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <div class="glass card-lift" style="padding:16px 24px;display:flex;align-items:center;gap:10px;border-radius:100px" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid var(--border);padding:36px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="logo-badge" style="width:30px;height:30px;font-size:16px">i</div>
+      <span class="display" style="font-size:20px;color:var(--gold)">IAN BOOK</span>
+      <span style="color:var(--border);font-size:12px;margin:0 8px">·</span>
+      <span style="color:rgba(255,255,255,.2);font-size:13px">La plataforma de reservas premium</span>
+    </div>
+    <span style="font-size:11px;color:rgba(255,255,255,.12);cursor:pointer" onclick="showPage('admin-gate',{superAdmin:true})" title="">© 2026 IAN BOOK</span>
+  </footer>
+</div>
+
+<!-- ═══════════════════ BIZ PAGE ═══════════════════ -->
+<div id="page-biz" class="page"></div>
+
+<!-- ═══════════════════ ADMIN GATE ═══════════════════ -->
+<div id="page-admin-gate" class="page">
+  <div style="min-height:100vh;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden">
+    <div id="adminGateBg" style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(212,175,55,.05),transparent 60%)"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:60px 60px"></div>
+    <button onclick="showPage('home')" class="btn btn-ghost btn-sm" style="position:absolute;top:32px;left:32px">
+      ← Inicio
+    </button>
+    <div class="sc" style="position:relative;z-index:5;width:100%;max-width:440px;padding:0 24px">
+      <div style="background:rgba(8,8,20,.97);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:48px 44px;box-shadow:0 48px 80px rgba(0,0,0,.7)">
+        <div style="text-align:center;margin-bottom:40px">
+          <div id="gateIcon" style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(0,127,255,.06));border:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px">👑</div>
+          <h1 class="display" style="font-size:34px;margin-bottom:8px" id="gateTitle">SUPER ADMIN</h1>
+          <p class="muted" style="font-size:13px" id="gateSubtitle">Acceso restringido</p>
+        </div>
+        <div id="gateUrlBar" style="display:flex;justify-content:center;margin-bottom:28px"></div>
+        <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:22px">
+          <div>
+            <span class="inp-label">Email</span>
+            <input class="inp" type="email" id="gateEmail" placeholder="tu@email.com" onkeydown="if(event.key==='Enter')doLogin()"/>
+          </div>
+          <div style="position:relative">
+            <span class="inp-label">Contraseña</span>
+            <input class="inp" type="password" id="gatePass" placeholder="••••••••" style="padding-right:46px" onkeydown="if(event.key==='Enter')doLogin()"/>
+            <button onclick="togglePass()" style="position:absolute;right:12px;bottom:13px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:15px" id="passToggleBtn">👁</button>
+          </div>
+        </div>
+        <div id="gateError" style="display:none;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:11px 16px;font-size:13px;color:#ef4444;margin-bottom:16px"></div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;height:50px;font-size:15px" onclick="doLogin()" id="gateBtn">
+          → Iniciar Sesión
+        </button>
+        <p style="text-align:center;margin-top:18px;font-size:11px;color:rgba(255,255,255,.12)">Sistema protegido · Acceso autorizado únicamente</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ BIZ ADMIN ═══════════════════ -->
+<div id="page-biz-admin" class="page">
+  <div class="admin-layout">
+    <aside class="sidebar" id="bizAdminSidebar"></aside>
+    <main class="admin-main" id="bizAdminMain"></main>
+  </div>
+</div>
+
+<!-- ═══════════════════ SUPER ADMIN ═══════════════════ -->
+<div id="page-super-admin" class="page">
+  <div class="admin-layout">
+    <aside class="sidebar" id="superAdminSidebar"></aside>
+    <main class="admin-main" id="superAdminMain"></main>
+  </div>
+</div>
+
+<!-- ═══════════════════ BOOKING MODAL ═══════════════════ -->
+<div id="bookingModal" style="display:none" class="overlay" onclick="if(event.target===this)closeBooking()">
+  <div class="modal" style="max-width:620px" id="bookingModalContent"></div>
+</div>
+
+<!-- ═══════════════════ GENERIC MODAL ═══════════════════ -->
+<div id="genericModal" style="display:none" class="overlay" onclick="if(event.target===this)closeGenericModal()">
+  <div class="modal" id="genericModalContent"></div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════
+   IAN BOOK — Core Application
+════════════════════════════════════════════════ */
+
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.addEventListener('mouseover', e => {
+  if(e.target.tagName==='BUTTON'||e.target.tagName==='A'||e.target.closest('button')||e.target.closest('a')||e.target.classList.contains('biz-card')||e.target.classList.contains('cal-day')) {
+    cursor.classList.add('big');
+  } else { cursor.classList.remove('big'); }
+});
+
+// ── DATA ──
+const SUPER = { email:'Ian.nunez206@gmail.com', password:'Jafetvx7_' };
+
+let BUSINESSES = [
+  { id:'bladesbarber', slug:'bladesbarber', name:'Blades', fullName:'Blades Barber Co.', tagline:'Precision. Style. Mastery.', headline:'Where Every Cut\nTells a Story', category:'Barbería', emoji:'✦', active:true, accent:'#D4AF37', accentRgb:'212,175,55',
+    heroImg:'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80',
+    services:[
+      {id:'sv1',name:'Classic Cut',price:280,duration:30,desc:'Timeless precision cut',icon:'✂'},
+      {id:'sv2',name:'Cut & Beard',price:480,duration:60,desc:'The full gentleman experience',icon:'◈'},
+      {id:'sv3',name:'Fade Master',price:380,duration:45,desc:'Flawless gradient technique',icon:'◉'},
+      {id:'sv4',name:'Hair Ritual',price:220,duration:30,desc:'Deep scalp treatment',icon:'✦'},
+    ],
+    staff:[
+      {id:'s1',name:'Carlos M.',title:'Master Barber',emoji:'◈',rating:4.9,cuts:1240},
+      {id:'s2',name:'Andrés T.',title:'Senior Stylist',emoji:'◉',rating:4.8,cuts:860},
+      {id:'s3',name:'Luis H.',title:'Fade Specialist',emoji:'✦',rating:4.7,cuts:620},
+    ],
+    gallery:['https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80','https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80','https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80','https://images.unsplash.com/photo-1634302086687-ebe46e31a89f?w=600&q=80','https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80'],
+    reviews:[{name:'Marco A.',text:'Walked in average, walked out transformed. Carlos is an absolute artist.',stars:5},{name:'Roberto G.',text:'The atmosphere alone is worth it. Best barber shop experience in the city.',stars:5},{name:'Diego M.',text:"They don't just cut hair — they sculpt confidence.",stars:5}],
+    schedule:{Mon:['09:00','09:30','10:00','10:30','11:00','14:00','14:30','15:00','15:30','16:00','17:00'],Tue:['09:00','10:00','10:30','11:00','14:00','14:30','15:00','16:00','17:00'],Wed:['09:00','09:30','10:00','11:00','14:00','15:00','15:30','16:00','17:00','17:30'],Thu:['09:00','10:00','11:00','14:00','14:30','15:00','16:00','17:00'],Fri:['09:00','09:30','10:00','10:30','11:00','14:00','15:00','15:30','16:00','17:00'],Sat:['10:00','10:30','11:00','11:30','12:00'],Sun:[]},
+    bookings:[{id:'b1',client:'Juan Pérez',service:'Classic Cut',staff:'Carlos M.',date:'2026-03-12',time:'10:00',status:'confirmed',phone:'55 1234 5678'},{id:'b2',client:'Miguel López',service:'Fade Master',staff:'Andrés T.',date:'2026-03-12',time:'11:00',status:'pending',phone:'55 2345 6789'},{id:'b3',client:'Sofía R.',service:'Cut & Beard',staff:'Carlos M.',date:'2026-03-13',time:'14:00',status:'confirmed',phone:'55 3456 7890'}],
+    admin:{email:'admin@bladesbarber.com',password:'blades2026'}
+  },
+  { id:'dentalcare', slug:'dentalcare', name:'Dental', fullName:'DentalCare Studio', tagline:'Smiles Engineered to Perfection.', headline:'Your Perfect\nSmile Awaits', category:'Odontología', emoji:'◎', active:true, accent:'#007FFF', accentRgb:'0,127,255',
+    heroImg:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&q=80',
+    services:[{id:'sv1',name:'Deep Cleaning',price:900,duration:60,desc:'Professional prophylaxis & polish',icon:'◎'},{id:'sv2',name:'LED Whitening',price:2800,duration:90,desc:'4 shade lift in one session',icon:'✦'},{id:'sv3',name:'Consultation',price:600,duration:30,desc:'Full diagnosis & X-ray',icon:'◈'},{id:'sv4',name:'Orthodontics',price:1400,duration:45,desc:'Assessment & treatment plan',icon:'◉'}],
+    staff:[{id:'s1',name:'Dra. Ana G.',title:'General Dentist',emoji:'◎',rating:4.9,cuts:1680},{id:'s2',name:'Dr. Pablo R.',title:'Orthodontist',emoji:'◈',rating:4.8,cuts:940}],
+    gallery:['https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80','https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80','https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80','https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80'],
+    reviews:[{name:'Laura M.',text:'Dr. García changed my smile and my confidence entirely. Worth every penny.',stars:5},{name:'Fernando R.',text:"State-of-the-art clinic. I finally don't dread dentist appointments.",stars:5}],
+    schedule:{Mon:['08:00','08:30','09:00','09:30','10:00','15:00','15:30','16:00','17:00','18:00'],Tue:['08:00','09:00','10:00','11:00','15:00','16:00','17:00','18:00'],Wed:['08:00','09:00','10:00','15:00','15:30','16:00','17:00','18:00'],Thu:['09:00','10:00','11:00','15:00','16:00','17:00','18:00'],Fri:['08:00','09:00','10:00','11:00','15:00','16:00','17:00'],Sat:['09:00','10:00','11:00','12:00'],Sun:[]},
+    bookings:[{id:'b1',client:'Patricia S.',service:'Deep Cleaning',staff:'Dra. Ana G.',date:'2026-03-12',time:'09:00',status:'confirmed',phone:'55 4567 8901'}],
+    admin:{email:'admin@dentalcare.com',password:'dental2026'}
+  },
+  { id:'gymfit', slug:'gymfit', name:'GymFit', fullName:'GymFit Elite', tagline:'Forge Your Best Version.', headline:'Beyond Limits.\nBeyond Ordinary.', category:'Fitness', emoji:'◉', active:true, accent:'#3DA9FF', accentRgb:'61,169,255',
+    heroImg:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80',
+    services:[{id:'sv1',name:'Personal Training',price:700,duration:60,desc:'1-on-1 certified coach session',icon:'◉'},{id:'sv2',name:'Spinning Class',price:220,duration:45,desc:'High-intensity cardio cycling',icon:'◈'},{id:'sv3',name:'Yoga Flow',price:260,duration:60,desc:'Mobility & mindfulness',icon:'✦'},{id:'sv4',name:'Box Training',price:380,duration:60,desc:'Functional boxing & HIIT',icon:'◎'}],
+    staff:[{id:'s1',name:'Coach Ramiro',title:'Head Trainer',emoji:'◉',rating:5.0,cuts:2030},{id:'s2',name:'Coach Valeria',title:'Yoga & Wellness',emoji:'✦',rating:4.9,cuts:1250},{id:'s3',name:'Coach Beto',title:'Box & HIIT',emoji:'◎',rating:4.8,cuts:780}],
+    gallery:['https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80','https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80','https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600&q=80','https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80'],
+    reviews:[{name:'Alejandro V.',text:"Ramiro rewired my entire approach to fitness. 3 months in and I'm unrecognizable.",stars:5},{name:'Isabella R.',text:'The yoga sessions are meditative magic. Valeria is in a class of her own.',stars:5}],
+    schedule:{Mon:['06:00','06:30','07:00','08:00','17:00','18:00','18:30','19:00','20:00'],Tue:['06:00','07:00','08:00','17:00','18:00','19:00','20:00'],Wed:['06:00','07:00','08:00','17:00','18:00','18:30','19:00','20:00'],Thu:['06:00','07:00','08:00','17:00','18:00','19:00','20:00'],Fri:['06:00','07:00','08:00','17:00','18:00','19:00','20:00'],Sat:['08:00','09:00','10:00','11:00','12:00'],Sun:['09:00','10:00','11:00']},
+    bookings:[{id:'b1',client:'Mateo C.',service:'Personal Training',staff:'Coach Ramiro',date:'2026-03-12',time:'07:00',status:'confirmed',phone:'55 5678 9012'},{id:'b2',client:'Camila V.',service:'Yoga Flow',staff:'Coach Valeria',date:'2026-03-13',time:'09:00',status:'confirmed',phone:'55 6789 0123'}],
+    admin:{email:'admin@gymfit.com',password:'gym2026'}
+  }
+];
+
+// ── STATE ──
+let currentSession = null; // {type:'super'|'admin', bizId?}
+let currentBizId = null;
+let heroIdx = 0, heroTimer = null;
+let reviewTimers = {};
+let bookingState = {};
+let adminSection = 'dash';
+let superSection = 'overview';
+let customizeBizId = null;
+
+// ── UTILS ──
+const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DKEYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DLABELS = ['Do','Lu','Ma','Mi','Ju','Vi','Sá'];
+const pad = n => String(n).padStart(2,'0');
+const dateStr = (y,m,d) => `${y}-${pad(m+1)}-${pad(d)}`;
+const today = (() => { const n=new Date(); return dateStr(n.getFullYear(),n.getMonth(),n.getDate()); })();
+const fmtDate = ds => { const d=new Date(ds+'T12:00:00'); return `${DLABELS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const getBiz = id => BUSINESSES.find(b=>b.id===id);
+const stars = n => '★'.repeat(n)+'☆'.repeat(5-n);
+const $ = id => document.getElementById(id);
+const svgCheck = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+// ── PAGE ROUTER ──
+function showPage(page, params={}) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  if(page==='home') {
+    $('page-home').classList.add('active');
+    renderHome();
+  } else if(page==='biz') {
+    currentBizId = params.bizId;
+    $('page-biz').classList.add('active');
+    renderBizPage(getBiz(params.bizId));
+  } else if(page==='admin-gate') {
+    $('page-admin-gate').classList.add('active');
+    setupAdminGate(params);
+  } else if(page==='biz-admin') {
+    $('page-biz-admin').classList.add('active');
+    adminSection = params.section || 'dash';
+    renderBizAdmin(getBiz(params.bizId));
+  } else if(page==='super-admin') {
+    $('page-super-admin').classList.add('active');
+    superSection = params.section || 'overview';
+    renderSuperAdmin();
+  }
+  window.scrollTo(0,0);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = $('homeNav');
+  if(nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── INIT ──
+function init() {
+  renderHome();
+  buildMarquee();
+  buildCategories();
+}
+
+// ══════════════════════════════════
+// HOME
+// ══════════════════════════════════
+function renderHome() {
+  const active = BUSINESSES.filter(b=>b.active);
+  renderHeroSlider(active);
+  renderBizGrid(active);
+  buildCategories();
+}
+
+function renderHeroSlider(bizList) {
+  if(!bizList.length) return;
+  clearInterval(heroTimer);
+  heroIdx = Math.min(heroIdx, bizList.length-1);
+
+  function renderSlide(i) {
+    const b = bizList[i];
+    // BG
+    $('heroSliderBg').innerHTML = `<img src="${b.heroImg}" style="width:100%;height:100%;object-fit:cover;filter:brightness(.32) saturate(.75);transition:opacity .8s ease" />`;
+    $('heroSliderGlow').style.background = `radial-gradient(ellipse at 60% 50%,rgba(${b.accentRgb},.08) 0%,transparent 60%)`;
+
+    // Dots
+    $('heroDots').innerHTML = bizList.map((_,j)=>`
+      <button onclick="heroIdx=${j};renderHeroSlider(${JSON.stringify(bizList).replace(/"/g,'&quot;')})" style="width:${j===i?28:6}px;height:6px;border-radius:3px;background:${j===i?b.accent:'rgba(255,255,255,.2)'};border:none;cursor:pointer;transition:all .4s;padding:0"></button>
+    `).join('');
+
+    // Content
+    $('heroContent').innerHTML = `
+      <div style="animation:fadeUp .8s var(--ease)">
+        <div class="hero-eyebrow" style="color:${b.accent}">${b.category} · Premium Experience</div>
+        <h1 class="display glow-text" style="font-size:clamp(68px,9vw,118px);color:#fff;margin-bottom:24px;white-space:pre-line">${b.headline}</h1>
+        <p style="font-size:18px;color:rgba(255,255,255,.5);max-width:480px;margin-bottom:44px;line-height:1.7">${b.tagline}</p>
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-gold btn-lg" onclick="showPage('biz',{bizId:'${b.id}'})">Explorar →</button>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${b.staff.slice(0,3).map((s,si)=>`<div style="width:38px;height:38px;border-radius:50%;background:rgba(${b.accentRgb},.15);border:2px solid rgba(${b.accentRgb},.45);display:flex;align-items:center;justify-content:center;font-size:20px;margin-left:${si>0?'-12px':'0'};z-index:${3-si}">${s.emoji}</div>`).join('')}
+            <span style="font-size:13px;color:rgba(255,255,255,.4);margin-left:8px">+${b.staff.reduce((a,s)=>a+s.cuts,0).toLocaleString()} sesiones</span>
+          </div>
+        </div>
+      </div>`;
+
+    // Tag
+    $('heroTag').innerHTML = `
+      <div style="animation:slideL .8s var(--ease)">
+        <div style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:6px;text-transform:uppercase">Ahora viendo</div>
+        <div class="display" style="font-size:44px;color:${b.accent}">${b.name}</div>
+      </div>`;
+  }
+
+  renderSlide(heroIdx);
+  heroTimer = setInterval(()=>{ heroIdx=(heroIdx+1)%bizList.length; renderSlide(heroIdx); }, 5000);
+}
+
+function buildMarquee() {
+  const cats = ['Barberías','Gimnasios','Dentistas','Spas','Tatuadores','Coaches','Consultorios','Estéticas'];
+  const items = [...cats,...cats,...cats].map(c=>`<span class="marquee-item">${c} <span class="dot">✦</span> </span>`).join('');
+  const el = $('marqueeInner');
+  if(el) el.innerHTML = items;
+}
+
+function buildCategories() {
+  const cats = [['◈','Barberías'],['◉','Gimnasios'],['◎','Dentistas'],['✦','Spas'],['◈','Tatuadores'],['◉','Coaches'],['◎','Consultorios'],['✦','Estéticas'],['◈','Nutriólogos'],['◉','Fisioterapeutas']];
+  const el = $('cats');
+  if(el) el.outerHTML = `<div id="cats" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">${cats.map(([ic,l])=>`<div class="glass card-lift" style="padding:15px 22px;display:flex;align-items:center;gap:10px;border-radius:100px"><span style="color:var(--gold);font-size:13px">${ic}</span><span style="font-size:14px;font-weight:500">${l}</span></div>`).join('')}</div>`;
+}
+
+function renderBizGrid(list) {
+  const grid = $('bizGrid');
+  if(!grid) return;
+  if(!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:80px 0;color:rgba(255,255,255,.2)"><div style="font-size:48px;margin-bottom:14px">◎</div><p class="serif" style="font-size:22px;font-style:italic">Sin resultados</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map((b,i)=>`
+    <div class="biz-card" onclick="showPage('biz',{bizId:'${b.id}'})" style="animation:fadeUp .7s var(--ease) ${i*.08}s both">
+      <div style="height:220px;overflow:hidden;position:relative">
+        <img src="${b.heroImg}" style="width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.7);transition:transform .6s var(--ease)" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(4,4,10,.92))"></div>
+        <div style="position:absolute;top:14px;right:14px;background:rgba(4,4,10,.75);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:4px 13px;font-size:11px;font-weight:600;letter-spacing:.5px;color:${b.accent}">${b.category}</div>
+        <div style="position:absolute;bottom:18px;left:22px">
+          <div class="display" style="font-size:40px;color:#fff;line-height:.9;text-shadow:0 0 20px rgba(${b.accentRgb},.3)">${b.name}</div>
+        </div>
+      </div>
+      <div style="padding:20px 24px 24px">
+        <p style="font-size:14px;color:rgba(255,255,255,.42);margin-bottom:18px;line-height:1.5">${b.tagline}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="display:flex;align-items:center;gap:5px">
+              <span style="color:var(--gold);font-size:13px">★</span>
+              <span style="font-weight:700;font-size:13px">4.9</span>
+              <span style="font-size:12px;color:rgba(255,255,255,.3)">(${b.staff.reduce((a,s)=>a+s.cuts,0).toLocaleString()})</span>
+            </div>
+            <span style="font-size:13px;color:rgba(255,255,255,.3)">Desde $${Math.min(...b.services.map(s=>s.price))}</span>
+          </div>
+          <span style="color:${b.accent};font-size:13px;font-weight:600">Ver más →</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterBiz(q) {
+  const active = BUSINESSES.filter(b=>b.active);
+  if(!q) { renderBizGrid(active); return; }
+  const filtered = active.filter(b=> b.name.toLowerCase().includes(q.toLowerCase()) || b.fullName.toLowerCase().includes(q.toLowerCase()) || b.slug.toLowerCase().includes(q.toLowerCase()) || b.category.toLowerCase().includes(q.toLowerCase()));
+  renderBizGrid(filtered);
+}
+
+// ══════════════════════════════════
+// BIZ PAGE
+// ══════════════════════════════════
+function renderBizPage(biz) {
+  let revIdx = 0;
+  const page = $('page-biz');
+  const totalSessions = biz.staff.reduce((a,s)=>a+s.cuts,0);
+
+  page.innerHTML = `
+  <style>
+    #page-biz .hero-eyebrow::before { background: linear-gradient(90deg,${biz.accent},${biz.accent}99); box-shadow: 0 0 8px ${biz.accent}66; }
+    #page-biz .hero-eyebrow { color: ${biz.accent}; }
+    #biz-cal .cal-day.sel { background: linear-gradient(135deg,${biz.accent},${biz.accent}cc)!important; }
+    #biz-cal .slot.sel { background: linear-gradient(135deg,${biz.accent},${biz.accent}cc); border-color: ${biz.accent}; }
+  </style>
+  <!-- NAV -->
+  <nav class="topnav scrolled" style="background:rgba(4,4,10,.9);backdrop-filter:blur(24px);border-bottom:1px solid rgba(${biz.accentRgb},.12)">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button onclick="showPage('home')" class="btn btn-ghost btn-sm">← Inicio</button>
+      <span style="color:${biz.accent};font-size:18px">${biz.emoji}</span>
+      <span class="display" style="font-size:22px;color:#fff">${biz.name}</span>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <ul class="nav-links hide-sm" style="margin-right:8px">
+        <li><a href="#biz-servicios">Servicios</a></li>
+        <li><a href="#biz-equipo">Equipo</a></li>
+        <li><a href="#biz-galeria">Galería</a></li>
+        <li><a href="#biz-reviews">Reseñas</a></li>
+      </ul>
+      <button class="btn btn-gold" onclick="openBooking('${biz.id}')">📅 Reservar Ahora</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section style="position:relative;height:100vh;display:flex;align-items:center;overflow:hidden">
+    <img src="${biz.heroImg}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.28) saturate(.7)"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(4,4,10,.92) 40%,rgba(4,4,10,.4))"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(${biz.accentRgb},.07) 0%,transparent 55%)"></div>
+    <div class="hide-sm" style="position:absolute;top:50%;right:5%;transform:translateY(-50%);width:32%;height:50%;border-radius:24px;overflow:hidden;opacity:.45;filter:blur(2px)">
+      <img src="${biz.gallery[1]||biz.heroImg}" style="width:100%;height:100%;object-fit:cover"/>
+    </div>
+    <div style="position:relative;z-index:2;padding:0 64px;max-width:1200px;margin:0 auto;width:100%">
+      <div class="au"><div class="hero-eyebrow">${biz.category}</div></div>
+      <h1 class="au2 display glow-text" style="font-size:clamp(68px,10vw,128px);color:#fff;margin-bottom:32px;white-space:pre-line">${biz.headline}</h1>
+      <p class="au3" style="font-size:18px;color:rgba(255,255,255,.5);max-width:500px;margin-bottom:48px;line-height:1.7">${biz.tagline}</p>
+      <div class="au4" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-gold btn-lg" onclick="openBooking('${biz.id}')">📅 Reservar Cita</button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('biz-servicios').scrollIntoView({behavior:'smooth'})">Ver Servicios</button>
+        <div style="display:flex;align-items:center;gap:4px;margin-left:8px">
+          <span style="color:var(--gold)">★★★★★</span>
+          <span style="font-size:13px;color:rgba(255,255,255,.35);margin-left:8px">${biz.reviews.length*84+120}+ reseñas</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-ind" style="z-index:5"><div class="scroll-line"></div><span style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.22);text-transform:uppercase">Scroll</span></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="biz-servicios" style="padding:120px 64px;max-width:1400px;margin:0 auto">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:64px;flex-wrap:wrap;gap:24px">
+      <div>
+        <div class="hero-eyebrow">· Servicios</div>
+        <h2 class="serif" style="font-size:clamp(34px,4vw,52px)">Todo lo que<br/><em>ofrecemos</em></h2>
+      </div>
+      <button class="btn btn-gold" onclick="openBooking('${biz.id}')">📅 Agendar Ahora</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px">
+      ${biz.services.map((s,i)=>`
+        <div class="glass card-lift au" style="animation-delay:${i*.1}s;padding:32px;cursor:pointer;position:relative;overflow:hidden" onclick="openBooking('${biz.id}')">
+          <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(${biz.accentRgb},.12),transparent)"></div>
+          <div style="font-size:28px;color:${biz.accent};margin-bottom:20px">${s.icon}</div>
+          <h3 style="font-family:'Outfit',sans-serif;font-weight:700;font-size:19px;margin-bottom:10px">${s.name}</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,.4);margin-bottom:24px;line-height:1.6">${s.desc}</p>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span class="display" style="font-size:34px;color:${biz.accent}">$${s.price}</span>
+            <span style="font-size:13px;color:rgba(255,255,255,.3)">⏱ ${s.duration} min</span>
+          </div>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <!-- STAFF -->
+  <section id="biz-equipo" style="padding:40px 0 120px;overflow:hidden">
+    <div style="padding:0 64px;max-width:1400px;margin:0 auto 52px">
+      <div class="hero-eyebrow">· Nuestro Equipo</div>
+      <h2 class="serif" style="font-size:clamp(34px,4vw,52px)">Los mejores<br/><em>profesionales</em></h2>
+    </div>
+    <div style="display:flex;gap:24px;padding:0 64px;flex-wrap:wrap">
+      ${biz.staff.map((s,i)=>`
+        <div class="surface card-lift au" style="animation-delay:${i*.1}s;flex:0 0 270px;border-radius:20px;padding:32px;text-align:center">
+          <div style="width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,rgba(${biz.accentRgb},.15),rgba(${biz.accentRgb},.03));border:2px solid rgba(${biz.accentRgb},.35);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 20px">${s.emoji}</div>
+          <h3 style="font-weight:700;font-size:18px;margin-bottom:6px">${s.name}</h3>
+          <p style="font-size:12px;color:${biz.accent};font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px">${s.title}</p>
+          <div style="display:flex;justify-content:center;gap:20px">
+            <div style="text-align:center">
+              <div class="display" style="font-size:26px;color:${biz.accent}">${s.rating}</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.3)">Rating</div>
+            </div>
+            <div style="width:1px;background:var(--border)"></div>
+            <div style="text-align:center">
+              <div class="display" style="font-size:26px;color:${biz.accent}">${s.cuts.toLocaleString()}</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.3)">Sesiones</div>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="biz-galeria" style="padding:40px 0 120px">
+    <div style="padding:0 64px;max-width:1400px;margin:0 auto 40px;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div class="hero-eyebrow">· Galería</div>
+        <h2 class="serif" style="font-size:clamp(34px,4vw,52px)">Nuestro <em>trabajo</em></h2>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-icon" onclick="document.getElementById('galleryTrack').scrollBy({left:-300,behavior:'smooth'})">←</button>
+        <button class="btn btn-ghost btn-icon" onclick="document.getElementById('galleryTrack').scrollBy({left:300,behavior:'smooth'})">→</button>
+      </div>
+    </div>
+    <div id="galleryTrack" class="gallery-track" style="padding:0 64px">
+      ${[...biz.gallery,...biz.gallery].map(img=>`<div class="gallery-slide"><img src="${img}" loading="lazy"/></div>`).join('')}
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="biz-reviews" style="padding:60px 64px 140px;max-width:1400px;margin:0 auto">
+    <div class="divider" style="margin-bottom:80px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+      <div>
+        <div class="hero-eyebrow">· Testimonios</div>
+        <h2 class="serif" style="font-size:clamp(34px,4vw,52px);margin-bottom:44px">Lo que dicen<br/><em>nuestros clientes</em></h2>
+        <div style="display:flex;gap:10px" id="revDots">
+          ${biz.reviews.map((_,i)=>`<button onclick="setReview_${biz.id}(${i})" id="revDot_${biz.id}_${i}" style="width:${i===0?32:10}px;height:8px;border-radius:4px;background:${i===0?biz.accent:'rgba(255,255,255,.15)'};border:none;cursor:pointer;transition:all .35s;padding:0"></button>`).join('')}
+        </div>
+      </div>
+      <div class="review-panel" id="revPanel_${biz.id}">
+        ${biz.reviews.map((r,i)=>`
+          <div class="${i===0?'review-item active':'review-item'}" id="rev_${biz.id}_${i}">
+            <div style="margin-bottom:20px;font-size:18px;color:var(--gold)">${'★'.repeat(r.stars)}</div>
+            <blockquote class="serif" style="font-size:clamp(16px,2vw,24px);font-style:italic;color:rgba(255,255,255,.85);line-height:1.55;margin-bottom:28px">"${r.text}"</blockquote>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:42px;height:42px;border-radius:50%;background:rgba(${biz.accentRgb},.15);border:1.5px solid rgba(${biz.accentRgb},.3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:${biz.accent}">${r.name[0]}</div>
+              <div><div style="font-weight:600;font-size:15px">${r.name}</div><div style="font-size:12px;color:${biz.accent}">Cliente verificado ✦</div></div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div style="position:relative;overflow:hidden;margin:0 64px 100px;border-radius:28px">
+    <img src="${biz.heroImg}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.18) saturate(.4)"/>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(${biz.accentRgb},.14),transparent 60%)"></div>
+    <div style="position:relative;z-index:2;padding:80px 64px;text-align:center">
+      <h2 class="display" style="font-size:clamp(50px,7vw,94px);color:#fff;margin-bottom:24px;letter-spacing:.02em">RESERVA TU CITA HOY</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.45);margin-bottom:40px">Disponibilidad en tiempo real · Sin registro necesario</p>
+      <button class="btn btn-gold btn-lg" onclick="openBooking('${biz.id}')" style="font-size:17px;padding:18px 52px">📅 Reservar Ahora — Es Gratis</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid var(--border);padding:32px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="color:${biz.accent};font-size:18px">${biz.emoji}</span>
+      <span class="display" style="font-size:20px">${biz.fullName}</span>
+    </div>
+    <div style="display:flex;gap:24px;align-items:center">
+      <span style="color:rgba(255,255,255,.12);font-size:12px">Powered by IAN BOOK</span>
+      <span style="color:rgba(255,255,255,.04);font-size:11px;cursor:pointer" onclick="showPage('admin-gate',{bizId:'${biz.id}'})" title="">·</span>
+    </div>
+  </footer>`;
+
+  // Auto-rotate reviews
+  const revTimer = setInterval(()=>{
+    revIdx = (revIdx+1)%biz.reviews.length;
+    setReviewActive(biz.id, revIdx);
+  }, 4200);
+  reviewTimers[biz.id] = revTimer;
+
+  // Expose setReview function
+  window[`setReview_${biz.id}`] = (i) => {
+    clearInterval(reviewTimers[biz.id]);
+    revIdx = i;
+    setReviewActive(biz.id, i);
+  };
+
+  // Nav scroll
+  const navEl = page.querySelector('.topnav');
+  window.addEventListener('scroll', ()=>navEl.classList.toggle('scrolled', window.scrollY>50));
+}
+
+function setReviewActive(bizId, idx) {
+  const biz = getBiz(bizId);
+  biz.reviews.forEach((_,i)=>{
+    const el = $(`rev_${bizId}_${i}`);
+    if(el) el.className = i===idx ? 'review-item active' : 'review-item';
+    const dot = $(`revDot_${bizId}_${i}`);
+    if(dot){ dot.style.width=i===idx?'32px':'10px'; dot.style.background=i===idx?biz.accent:'rgba(255,255,255,.15)'; }
+  });
+}
+
+// ══════════════════════════════════
+// BOOKING MODAL
+// ══════════════════════════════════
+function openBooking(bizId) {
+  currentBizId = bizId;
+  bookingState = { step:1, service:null, staff:null, date:null, time:null, name:'', phone:'', email:'', note:'', calYear:new Date().getFullYear(), calMonth:new Date().getMonth() };
+  renderBookingModal();
+  $('bookingModal').style.display = 'flex';
+}
+function closeBooking() { $('bookingModal').style.display='none'; }
+
+function renderBookingModal() {
+  const biz = getBiz(currentBizId);
+  const s = bookingState;
+  const STEPS = ['Servicio','Profesional','Fecha & Hora','Confirmar'];
+  const canGo = [!!s.service, !!s.staff, !!(s.date&&s.time), !!(s.name&&s.phone)];
+
+  let stepHTML = `<div class="steps">${STEPS.map((sl,i)=>{
+    const state = i+1<s.step?'done':i+1===s.step?'active':'future';
+    return `<div class="step-col"><div class="step-dot ${state}">${state==='done'?svgCheck:i+1}</div><span class="step-lbl ${state==='active'?'active':''}">${sl}</span></div>${i<STEPS.length-1?`<div class="step-line ${i+1<s.step?'done':''}"></div>`:''}`;
+  }).join('')}</div>`;
+
+  let contentHTML = '';
+
+  if(s.step===1) {
+    contentHTML = `<h3 style="font-weight:700;font-size:18px;margin-bottom:20px">Elige un servicio</h3>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${biz.services.map(svc=>`
+        <div onclick="bookSelectService('${svc.id}')" style="padding:18px 22px;border-radius:12px;border:1.5px solid ${s.service?.id===svc.id?biz.accent:'rgba(255,255,255,.07)'};background:${s.service?.id===svc.id?`rgba(${biz.accentRgb},.06)`:'rgba(255,255,255,.02)'};cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:16px">
+          <span style="font-size:24px;color:${biz.accent}">${svc.icon}</span>
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:16px;margin-bottom:3px">${svc.name}</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.35)">${svc.desc} · ${svc.duration} min</div>
+          </div>
+          <div class="display" style="font-size:28px;color:${biz.accent}">$${svc.price}</div>
+          ${s.service?.id===svc.id?`<div style="width:22px;height:22px;border-radius:50%;background:${biz.accent};display:flex;align-items:center;justify-content:center;color:#0a0800;font-size:12px">✓</div>`:''}
+        </div>`).join('')}
+    </div>`;
+  }
+
+  if(s.step===2) {
+    contentHTML = `<h3 style="font-weight:700;font-size:18px;margin-bottom:20px">Elige tu profesional</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px">
+      ${biz.staff.map(st=>`
+        <div onclick="bookSelectStaff('${st.id}')" style="padding:24px 16px;border-radius:14px;border:1.5px solid ${s.staff?.id===st.id?biz.accent:'rgba(255,255,255,.07)'};background:${s.staff?.id===st.id?`rgba(${biz.accentRgb},.06)`:'rgba(255,255,255,.02)'};cursor:pointer;transition:all .25s;text-align:center">
+          <div style="width:56px;height:56px;border-radius:50%;background:rgba(${biz.accentRgb},.1);border:1.5px solid rgba(${biz.accentRgb},.3);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px">${st.emoji}</div>
+          <div style="font-weight:700;font-size:15px;margin-bottom:3px">${st.name}</div>
+          <div style="font-size:11px;color:${biz.accent};font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px">${st.title}</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:4px">
+            <span style="color:var(--gold);font-size:12px">★</span>
+            <span style="font-weight:700;font-size:13px">${st.rating}</span>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  if(s.step===3) {
+    const dkey = ds => { const d=new Date(ds+'T12:00:00'); return DKEYS[d.getDay()]; };
+    const slots = s.date ? (biz.schedule[dkey(s.date)]||[]) : [];
+    const taken = biz.bookings.filter(b=>b.date===s.date&&b.staff===s.staff?.name&&b.status!=='cancelled').map(b=>b.time);
+    const firstDay = new Date(s.calYear,s.calMonth,1).getDay();
+    const daysInMonth = new Date(s.calYear,s.calMonth+1,0).getDate();
+
+    let calDays = Array(firstDay).fill('<div class="cal-day empty"></div>').join('');
+    for(let d=1;d<=daysInMonth;d++){
+      const ds = dateStr(s.calYear,s.calMonth,d);
+      const dk = DKEYS[new Date(s.calYear,s.calMonth,d).getDay()];
+      const has = (biz.schedule[dk]||[]).length>0;
+      const past = ds<today, isTod=ds===today, isSel=ds===s.date;
+      calDays += `<div class="cal-day ${past?'past':has?'avail':''} ${isTod&&!past?'today':''} ${isSel?'sel':''}" onclick="${!past&&has?`bookSelectDate('${ds}')`:''}">${d}</div>`;
+    }
+
+    contentHTML = `
+    <h3 style="font-weight:700;font-size:18px;margin-bottom:24px">Elige fecha y hora</h3>
+    <div class="glass" style="padding:20px;margin-bottom:20px" id="biz-cal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <button class="btn btn-ghost btn-icon" style="width:32px;height:32px" onclick="bookCalNav(-1)">←</button>
+        <span style="font-weight:700;font-size:15px">${MONTHS[s.calMonth]} ${s.calYear}</span>
+        <button class="btn btn-ghost btn-icon" style="width:32px;height:32px" onclick="bookCalNav(1)">→</button>
+      </div>
+      <div class="cal-grid" style="margin-bottom:6px">${DLABELS.map(d=>`<div class="cal-hdr">${d}</div>`).join('')}</div>
+      <div class="cal-grid">${calDays}</div>
+    </div>
+    ${s.date?`
+      <p style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:12px">Horarios disponibles — ${fmtDate(s.date)}</p>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+        ${slots.map(t=>`<div class="slot ${taken.includes(t)?'taken':''} ${s.time===t?'sel':''}" onclick="${!taken.includes(t)?`bookSelectTime('${t}')`:''}">${t}</div>`).join('')}
+      </div>`:''}`;
+  }
+
+  if(s.step===4) {
+    contentHTML = `
+    <h3 style="font-weight:700;font-size:18px;margin-bottom:20px">Confirma tu cita</h3>
+    <div class="glass" style="padding:20px;margin-bottom:22px;border-radius:14px">
+      <p style="font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:14px">Resumen</p>
+      ${[['Servicio',s.service?.name],['Profesional',s.staff?.name],['Fecha',fmtDate(s.date)],['Hora',s.time],['Total',`$${s.service?.price} MXN`]].map(([k,v])=>`
+        <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:14px">
+          <span style="color:rgba(255,255,255,.4)">${k}</span>
+          <span style="font-weight:600;color:${k==='Total'?'var(--gold)':'inherit'}">${v}</span>
+        </div>`).join('')}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+      <div><span class="inp-label">Nombre *</span><input class="inp" placeholder="Tu nombre completo" value="${s.name}" oninput="bookingState.name=this.value"/></div>
+      <div><span class="inp-label">Teléfono *</span><input class="inp" placeholder="55 1234 5678" value="${s.phone}" oninput="bookingState.phone=this.value"/></div>
+    </div>
+    <div style="margin-bottom:14px"><span class="inp-label">Email</span><input class="inp" placeholder="tu@email.com" value="${s.email}" oninput="bookingState.email=this.value"/></div>
+    <div><span class="inp-label">Notas adicionales</span><textarea class="inp" rows="2" placeholder="Solicitudes especiales..." style="resize:none" oninput="bookingState.note=this.value">${s.note}</textarea></div>`;
+  }
+
+  const navBtns = `
+    <div style="display:flex;justify-content:space-between;margin-top:28px;gap:12px">
+      ${s.step>1?`<button class="btn btn-ghost" onclick="bookNav(-1)">← Anterior</button>`:'<div></div>'}
+      ${s.step<4
+        ?`<button class="btn btn-gold" onclick="bookNav(1)" ${!canGo[s.step-1]?'style="opacity:.4;cursor:not-allowed"':''} ${!canGo[s.step-1]?'disabled':''}>Siguiente →</button>`
+        :`<button class="btn btn-gold" onclick="bookConfirm()" ${!canGo[3]?'style="opacity:.4;cursor:not-allowed"':''} ${!canGo[3]?'disabled':''}>✓ Confirmar Cita</button>`}
+    </div>`;
+
+  $('bookingModalContent').innerHTML = `
+    <button class="modal-x" onclick="closeBooking()">✕</button>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:32px">
+      <span style="font-size:22px;color:${biz.accent}">${biz.emoji}</span>
+      <div>
+        <div class="display" style="font-size:22px">${biz.fullName}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.3)">Sistema de Reservas</div>
+      </div>
+    </div>
+    ${stepHTML}
+    <div style="animation:fadeIn .4s ease">${contentHTML}</div>
+    ${navBtns}`;
+}
+
+function bookSelectService(id){ const biz=getBiz(currentBizId); bookingState.service=biz.services.find(s=>s.id===id); renderBookingModal(); }
+function bookSelectStaff(id){ const biz=getBiz(currentBizId); bookingState.staff=biz.staff.find(s=>s.id===id); renderBookingModal(); }
+function bookSelectDate(ds){ bookingState.date=ds; bookingState.time=null; renderBookingModal(); }
+function bookSelectTime(t){ bookingState.time=t; renderBookingModal(); }
+function bookCalNav(dir){ let m=bookingState.calMonth+dir; let y=bookingState.calYear; if(m>11){m=0;y++;} else if(m<0){m=11;y--;} bookingState.calMonth=m; bookingState.calYear=y; renderBookingModal(); }
+function bookNav(dir){ bookingState.step=Math.min(Math.max(1,bookingState.step+dir),4); renderBookingModal(); }
+
+function bookConfirm(){
+  const s = bookingState;
+  const biz = getBiz(currentBizId);
+  if(!s.name||!s.phone) return;
+  const booking = {id:'b'+Date.now(),client:s.name,service:s.service.name,staff:s.staff.name,date:s.date,time:s.time,status:'pending',phone:s.phone};
+  biz.bookings.push(booking);
+
+  $('bookingModalContent').innerHTML = `
+    <div style="text-align:center;padding:40px 24px">
+      <div style="font-size:72px;margin-bottom:8px;animation:float 2s ease-in-out infinite">🎉</div>
+      <h2 class="serif" style="font-size:32px;margin-bottom:12px">¡Cita Confirmada!</h2>
+      <p style="color:rgba(255,255,255,.45);margin-bottom:36px;line-height:1.7">Tu reserva ha sido recibida.<br/>Te contactaremos para confirmar.</p>
+      <div class="glass" style="padding:22px;margin-bottom:32px;text-align:left;border-radius:14px">
+        ${[['Servicio',s.service?.name],['Profesional',s.staff?.name],['Fecha',fmtDate(s.date)],['Hora',s.time],['Total',`$${s.service?.price} MXN`]].map(([k,v])=>`
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:15px">
+            <span style="color:rgba(255,255,255,.4)">${k}</span>
+            <span style="font-weight:600;color:${k==='Total'?'var(--gold)':'inherit'}">${v}</span>
+          </div>`).join('')}
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="closeBooking()">✓ Perfecto, ¡Gracias!</button>
+    </div>`;
+}
+
+// ══════════════════════════════════
+// ADMIN GATE
+// ══════════════════════════════════
+let gateParams = {};
+function setupAdminGate(params) {
+  gateParams = params;
+  $('gateEmail').value = '';
+  $('gatePass').value = '';
+  $('gateError').style.display = 'none';
+  $('gateBtn').textContent = '→ Iniciar Sesión';
+
+  const isSA = params.superAdmin;
+  const biz = params.bizId ? getBiz(params.bizId) : null;
+
+  $('gateIcon').textContent = isSA ? '👑' : '🔒';
+  $('gateTitle').textContent = isSA ? 'SUPER ADMIN' : 'ADMIN PANEL';
+  $('gateSubtitle').textContent = biz ? biz.fullName : 'Acceso restringido al sistema';
+  $('gateUrlBar').innerHTML = `<div class="url-bar"><span style="font-size:14px">🔒</span> ianbook.app/<span class="slug">${biz?biz.slug+'/':''}</span><span class="path">admin</span></div>`;
+}
+
+function togglePass(){
+  const inp = $('gatePass');
+  inp.type = inp.type==='password'?'text':'password';
+  $('passToggleBtn').textContent = inp.type==='password'?'👁':'🙈';
+}
+
+async function doLogin(){
+  const email = $('gateEmail').value.trim();
+  const pass = $('gatePass').value;
+  const btn = $('gateBtn');
+  const errEl = $('gateError');
+  if(!email||!pass){ errEl.textContent='Ingresa tus credenciales'; errEl.style.display='block'; return; }
+  btn.innerHTML = '<span class="spinner">⟳</span> Verificando...';
+  btn.disabled = true;
+  errEl.style.display = 'none';
+  await new Promise(r=>setTimeout(r,900));
+
+  if(email===SUPER.email && pass===SUPER.password){
+    currentSession = {type:'super'};
+    showPage('super-admin');
+  } else {
+    let found = false;
+    for(const b of BUSINESSES){
+      if(b.admin.email===email && b.admin.password===pass){
+        currentSession = {type:'admin',bizId:b.id};
+        currentBizId = b.id;
+        showPage('biz-admin',{bizId:b.id,section:'dash'});
+        found = true; break;
+      }
+    }
+    if(!found){ errEl.textContent='Credenciales incorrectas. Acceso denegado.'; errEl.style.display='block'; }
+  }
+  btn.innerHTML = '→ Iniciar Sesión';
+  btn.disabled = false;
+}
+
+// ══════════════════════════════════
+// BIZ ADMIN PANEL
+// ══════════════════════════════════
+function renderBizAdmin(biz) {
+  if(!biz) return;
+  const NAV = [{k:'dash',label:'Dashboard',icon:'📊'},{k:'bookings',label:'Reservas',icon:'📅'},{k:'services',label:'Servicios',icon:'⚙️'},{k:'gallery',label:'Galería',icon:'🖼'},{k:'schedule',label:'Horarios',icon:'🕐'}];
+
+  $('bizAdminSidebar').innerHTML = `
+    <div style="padding:12px 12px 28px">
+      <div style="border-radius:14px;overflow:hidden;background:rgba(${biz.accentRgb},.08);border:1px solid rgba(${biz.accentRgb},.2);padding:16px 14px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="font-size:22px;color:${biz.accent}">${biz.emoji}</span>
+          <span class="display" style="font-size:18px">${biz.name}</span>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,.3)">Panel de Administración</div>
+      </div>
+    </div>
+    <div class="s-section">Principal</div>
+    ${NAV.map(n=>`<button class="s-item ${adminSection===n.k?'active':''}" onclick="adminSection='${n.k}';renderBizAdmin(getBiz('${biz.id}'))">${n.icon} ${n.label}</button>`).join('')}
+    <div style="flex:1"></div>
+    <div class="s-section" style="border-top:1px solid var(--border);padding-top:20px">Sesión</div>
+    <button class="s-item" onclick="currentSession=null;showPage('home')" style="color:rgba(239,68,68,.7)">🚪 Cerrar Sesión</button>`;
+
+  const stats = {
+    total: biz.bookings.length,
+    confirmed: biz.bookings.filter(b=>b.status==='confirmed').length,
+    pending: biz.bookings.filter(b=>b.status==='pending').length,
+    revenue: biz.bookings.filter(b=>b.status==='confirmed').reduce((a,bk)=>{ const sv=biz.services.find(x=>x.name===bk.service); return a+(sv?.price||0); },0)
+  };
+
+  let mainHTML = '';
+
+  if(adminSection==='dash') {
+    mainHTML = `
+      <div style="margin-bottom:40px">
+        <h1 class="display" style="font-size:42px;margin-bottom:6px">Dashboard</h1>
+        <p class="muted">Resumen de ${biz.fullName}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:18px;margin-bottom:44px">
+        ${[['Reservas Totales',stats.total,'📊','var(--gold)'],['Confirmadas',stats.confirmed,'✅','#4ade80'],['Pendientes',stats.pending,'⏳','#fbbf24'],['Ingresos','$'+stats.revenue.toLocaleString(),'💰','var(--gold)']].map(([l,v,ic,c])=>`
+          <div class="stat-orb"><div style="font-size:30px">${ic}</div><div class="display" style="font-size:36px;color:${c}">${v}</div><div style="font-size:12px;color:rgba(255,255,255,.3);text-align:center">${l}</div></div>`).join('')}
+      </div>
+      <h2 style="font-weight:700;font-size:20px;margin-bottom:20px">Reservas Recientes</h2>
+      ${bookingsTableHTML(biz.bookings.slice(0,6), biz)}`;
+  }
+
+  if(adminSection==='bookings') {
+    mainHTML = `
+      <h1 class="display" style="font-size:42px;margin-bottom:6px">Reservas</h1>
+      <p class="muted" style="margin-bottom:36px">Gestiona todas las reservas</p>
+      ${bookingsTableHTML(biz.bookings, biz)}`;
+  }
+
+  if(adminSection==='services') {
+    mainHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:36px">
+        <div><h1 class="display" style="font-size:42px;margin-bottom:6px">Servicios</h1><p class="muted">Precios y descripciones</p></div>
+        <button class="btn btn-gold btn-sm" onclick="openServiceModal('${biz.id}',null)">+ Nuevo Servicio</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${biz.services.map(svc=>`
+          <div class="glass card-lift" style="padding:20px 24px;display:flex;align-items:center;gap:16px">
+            <span style="font-size:28px;color:${biz.accent}">${svc.icon}</span>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:16px">${svc.name}</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.35)">${svc.desc} · ${svc.duration} min</div>
+            </div>
+            <div class="display" style="font-size:30px;color:${biz.accent}">$${svc.price}</div>
+            <button class="btn btn-ghost btn-sm" onclick="openServiceModal('${biz.id}','${svc.id}')">✏️ Editar</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteService('${biz.id}','${svc.id}')">🗑</button>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  if(adminSection==='gallery') {
+    mainHTML = `
+      <h1 class="display" style="font-size:42px;margin-bottom:6px">Galería</h1>
+      <p class="muted" style="margin-bottom:36px">Fotos de tus trabajos</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+        ${biz.gallery.map((img,i)=>`
+          <div style="position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1">
+            <img src="${img}" style="width:100%;height:100%;object-fit:cover;transition:transform .4s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+            <button onclick="deleteGalleryImg('${biz.id}',${i})" style="position:absolute;top:8px;right:8px;background:rgba(239,68,68,.88);border:none;cursor:pointer;width:30px;height:30px;border-radius:50%;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center">✕</button>
+          </div>`).join('')}
+        <div class="glass" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;border-radius:14px;border-style:dashed" onclick="addGalleryImg('${biz.id}')">
+          <span style="font-size:28px;color:rgba(255,255,255,.2)">+</span>
+          <span style="font-size:12px;color:rgba(255,255,255,.25)">Agregar foto</span>
+        </div>
+      </div>`;
+  }
+
+  if(adminSection==='schedule') {
+    const DAY_LABELS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    mainHTML = `
+      <h1 class="display" style="font-size:42px;margin-bottom:6px">Horarios</h1>
+      <p class="muted" style="margin-bottom:36px">Disponibilidad por día</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        ${DKEYS.map((dk,i)=>{ const slots=biz.schedule[dk]||[]; return `
+          <div class="glass" style="padding:20px 24px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:${slots.length?14:0}px">
+              <div style="font-weight:700;font-size:16px">${DAY_LABELS[i]}</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <span style="font-size:12px;color:${slots.length?'#4ade80':'rgba(255,255,255,.25)'}">${slots.length?slots.length+' horarios':'Cerrado'}</span>
+                <button class="btn btn-ghost btn-sm" onclick="addScheduleSlot('${biz.id}','${dk}')">+ Add</button>
+              </div>
+            </div>
+            ${slots.length?`<div style="display:flex;flex-wrap:wrap;gap:8px">${slots.map(sl=>`<div style="display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid var(--border);padding:5px 12px;border-radius:6px;font-size:13px">${sl}<button onclick="removeScheduleSlot('${biz.id}','${dk}','${sl}')" style="background:none;border:none;cursor:pointer;color:rgba(239,68,68,.6);font-size:11px;padding:0;margin-left:2px">✕</button></div>`).join('')}</div>`:``}
+          </div>`; }).join('')}
+      </div>`;
+  }
+
+  $('bizAdminMain').innerHTML = `<div class="anim-fadeUp">${mainHTML}</div>`;
+}
+
+function bookingsTableHTML(bookings, biz) {
+  if(!bookings.length) return `<div style="text-align:center;padding:60px 0;color:rgba(255,255,255,.2)"><div style="font-size:44px;margin-bottom:12px">◎</div><p class="serif" style="font-size:20px;font-style:italic">Sin reservas aún</p></div>`;
+  return `<div class="table-wrap"><table class="data-table" style="min-width:700px">
+    <thead><tr>${['Cliente','Servicio','Profesional','Fecha','Hora','Estado','Acciones'].map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${bookings.map(b=>`
+      <tr>
+        <td><div style="font-weight:600">${b.client}</div><div style="font-size:12px;color:rgba(255,255,255,.3)">${b.phone}</div></td>
+        <td style="font-size:14px">${b.service}</td>
+        <td style="font-size:14px;color:rgba(255,255,255,.5)">${b.staff}</td>
+        <td style="font-size:14px">${fmtDate(b.date)}</td>
+        <td style="font-weight:700;font-size:14px;color:${biz.accent}">${b.time}</td>
+        <td><span class="badge badge-${b.status}">${b.status==='confirmed'?'✓ Confirmada':b.status==='pending'?'⏳ Pendiente':'✕ Cancelada'}</span></td>
+        <td><div style="display:flex;gap:6px">
+          ${b.status==='pending'?`<button class="btn btn-success btn-sm" onclick="updateBookingStatus('${biz.id}','${b.id}','confirmed')">✓ Aceptar</button>`:''}
+          ${b.status!=='cancelled'?`<button class="btn btn-danger btn-sm" onclick="updateBookingStatus('${biz.id}','${b.id}','cancelled')">✕</button>`:''}
+        </div></td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function updateBookingStatus(bizId, bookId, status){
+  const biz = getBiz(bizId);
+  const bk = biz.bookings.find(b=>b.id===bookId);
+  if(bk) bk.status = status;
+  renderBizAdmin(biz);
+}
+
+function deleteService(bizId, svcId){
+  const biz = getBiz(bizId);
+  biz.services = biz.services.filter(s=>s.id!==svcId);
+  renderBizAdmin(biz);
+}
+
+function deleteGalleryImg(bizId, idx){
+  const biz = getBiz(bizId);
+  biz.gallery.splice(idx,1);
+  renderBizAdmin(biz);
+}
+
+function addGalleryImg(bizId){
+  const url = prompt('URL de la imagen:');
+  if(url){ getBiz(bizId).gallery.push(url); renderBizAdmin(getBiz(bizId)); }
+}
+
+function addScheduleSlot(bizId, dk){
+  const t = prompt('Horario (formato HH:MM):');
+  if(t && /^\d{2}:\d{2}$/.test(t)){
+    const biz = getBiz(bizId);
+    if(!biz.schedule[dk]) biz.schedule[dk]=[];
+    biz.schedule[dk] = [...new Set([...biz.schedule[dk],t])].sort();
+    renderBizAdmin(biz);
+  }
+}
+
+function removeScheduleSlot(bizId, dk, sl){
+  const biz = getBiz(bizId);
+  biz.schedule[dk] = biz.schedule[dk].filter(s=>s!==sl);
+  renderBizAdmin(biz);
+}
+
+// Service modal
+function openServiceModal(bizId, svcId){
+  const biz = getBiz(bizId);
+  const svc = svcId ? biz.services.find(s=>s.id===svcId) : {name:'',price:'',duration:30,desc:'',icon:'✦'};
+  $('genericModalContent').innerHTML = `
+    <button class="modal-x" onclick="closeGenericModal()">✕</button>
+    <h2 class="display" style="font-size:30px;margin-bottom:28px">${svcId?'EDITAR SERVICIO':'NUEVO SERVICIO'}</h2>
+    <div style="display:grid;grid-template-columns:64px 1fr;gap:14px;margin-bottom:14px">
+      <div><span class="inp-label">Icono</span><input class="inp" id="svcIcon" value="${svc.icon}" style="font-size:22px;text-align:center"/></div>
+      <div><span class="inp-label">Nombre *</span><input class="inp" id="svcName" value="${svc.name}" placeholder="Ej: Corte Premium"/></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+      <div><span class="inp-label">Precio $</span><input class="inp" id="svcPrice" type="number" value="${svc.price}"/></div>
+      <div><span class="inp-label">Duración (min)</span><input class="inp" id="svcDuration" type="number" value="${svc.duration}"/></div>
+    </div>
+    <div style="margin-bottom:24px"><span class="inp-label">Descripción</span><textarea class="inp" id="svcDesc" rows="2" style="resize:none">${svc.desc}</textarea></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="closeGenericModal()">Cancelar</button>
+      <button class="btn btn-gold" style="flex:2;justify-content:center" onclick="saveService('${bizId}','${svcId||''}')">✓ Guardar</button>
+    </div>`;
+  $('genericModal').style.display = 'flex';
+}
+
+function saveService(bizId, svcId){
+  const biz = getBiz(bizId);
+  const name=$('svcName').value, price=Number($('svcPrice').value), duration=Number($('svcDuration').value), desc=$('svcDesc').value, icon=$('svcIcon').value;
+  if(!name||!price) return;
+  if(svcId){ const s=biz.services.find(x=>x.id===svcId); if(s){s.name=name;s.price=price;s.duration=duration;s.desc=desc;s.icon=icon;} }
+  else { biz.services.push({id:'sv'+Date.now(),name,price,duration,desc,icon}); }
+  closeGenericModal();
+  renderBizAdmin(biz);
+}
+
+function closeGenericModal(){ $('genericModal').style.display='none'; }
+
+// ══════════════════════════════════
+// SUPER ADMIN
+// ══════════════════════════════════
+function renderSuperAdmin() {
+  const NAV = [{k:'overview',label:'Overview',icon:'⚡'},{k:'businesses',label:'Negocios',icon:'🏪'},{k:'customize',label:'Personalizar',icon:'🎨'},{k:'analytics',label:'Analytics',icon:'📈'}];
+
+  $('superAdminSidebar').innerHTML = `
+    <div style="padding:12px 12px 28px">
+      <div style="border-radius:14px;background:linear-gradient(135deg,rgba(212,175,55,.1),rgba(0,127,255,.06));border:1px solid rgba(212,175,55,.22);padding:16px 14px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="font-size:20px">👑</span>
+          <span class="display" style="font-size:18px;color:var(--gold)">SUPER ADMIN</span>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,.3);word-break:break-all">Ian.nunez206@gmail.com</div>
+      </div>
+    </div>
+    <div class="s-section">Control Panel</div>
+    ${NAV.map(n=>`<button class="s-item ${superSection===n.k?'active':''}" onclick="superSection='${n.k}';renderSuperAdmin()">${n.icon} ${n.label}</button>`).join('')}
+    <div style="flex:1"></div>
+    <div class="s-section" style="border-top:1px solid var(--border);padding-top:20px">Sesión</div>
+    <button class="s-item" onclick="currentSession=null;showPage('home')" style="color:rgba(239,68,68,.7)">🚪 Salir</button>`;
+
+  const totals = {
+    active: BUSINESSES.filter(b=>b.active).length,
+    bookings: BUSINESSES.reduce((a,b)=>a+b.bookings.length,0),
+    revenue: BUSINESSES.reduce((a,b)=>a+b.bookings.filter(bk=>bk.status==='confirmed').reduce((s,bk)=>{ const sv=b.services.find(x=>x.name===bk.service); return s+(sv?.price||0); },0),0)
+  };
+
+  let mainHTML = '';
+
+  if(superSection==='overview') {
+    mainHTML = `
+      <div style="margin-bottom:44px">
+        <p style="color:var(--blue2);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px">· Bienvenido</p>
+        <h1 class="display" style="font-size:52px;margin-bottom:6px">HOLA, <span style="color:var(--gold)">IAN 👑</span></h1>
+        <p class="muted" style="font-size:16px">Control absoluto sobre la plataforma IAN BOOK</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin-bottom:48px">
+        ${[['Negocios Activos',totals.active,'🏪','var(--gold)'],['Total Reservas',totals.bookings,'📅','var(--blue2)'],['Ingresos Totales','$'+totals.revenue.toLocaleString(),'💰','#4ade80'],['En Plataforma',BUSINESSES.length,'⚡','var(--gold)']].map(([l,v,ic,c])=>`<div class="stat-orb"><div style="font-size:32px">${ic}</div><div class="display" style="font-size:38px;color:${c}">${v}</div><div style="font-size:12px;color:rgba(255,255,255,.3);text-align:center">${l}</div></div>`).join('')}
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+        <h2 style="font-weight:700;font-size:22px">Todos los Negocios</h2>
+        <button class="btn btn-gold btn-sm" onclick="openAddBizModal()">+ Nuevo Negocio</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px">
+        ${BUSINESSES.map((b,i)=>superBizTileHTML(b,i)).join('')}
+      </div>`;
+  }
+
+  if(superSection==='businesses') {
+    mainHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:36px">
+        <div><h1 class="display" style="font-size:42px;margin-bottom:6px">NEGOCIOS</h1><p class="muted">Gestión completa de todos los negocios</p></div>
+        <button class="btn btn-gold" onclick="openAddBizModal()">+ Crear Negocio</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        ${BUSINESSES.map(b=>`
+          <div class="glass card-lift" style="padding:22px 28px;display:flex;align-items:center;gap:20px">
+            <div style="width:52px;height:52px;border-radius:14px;background:rgba(${b.accentRgb},.1);border:1px solid rgba(${b.accentRgb},.25);display:flex;align-items:center;justify-content:center;font-size:24px;color:${b.accent};flex-shrink:0">${b.emoji}</div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+                <span class="display" style="font-size:22px">${b.fullName}</span>
+                <span style="font-size:10px;background:${b.active?'rgba(74,222,128,.1)':'rgba(239,68,68,.1)'};color:${b.active?'#4ade80':'#ef4444'};border:1px solid ${b.active?'rgba(74,222,128,.25)':'rgba(239,68,68,.25)'};border-radius:100px;padding:2px 10px;font-weight:600">${b.active?'ACTIVO':'INACTIVO'}</span>
+              </div>
+              <div style="font-size:13px;color:rgba(255,255,255,.3)">/${b.slug} · ${b.category} · ${b.bookings.length} reservas</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost btn-sm" onclick="showPage('biz',{bizId:'${b.id}'})">👁 Ver</button>
+              <button class="btn btn-sm" style="background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.25);color:var(--gold)" onclick="superSection='customize';customizeBizId='${b.id}';renderSuperAdmin()">🎨 Edit</button>
+              <button class="btn ${b.active?'btn-danger':'btn-success'} btn-sm" onclick="toggleBizActive('${b.id}')">${b.active?'Desactivar':'Activar'}</button>
+            </div>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  if(superSection==='customize') {
+    if(!customizeBizId) {
+      mainHTML = `
+        <h1 class="display" style="font-size:42px;margin-bottom:6px">PERSONALIZAR</h1>
+        <p class="muted" style="margin-bottom:32px">Selecciona un negocio para editar</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px">
+          ${BUSINESSES.map(b=>`<div class="glass card-lift" style="padding:24px;cursor:pointer;text-align:center" onclick="customizeBizId='${b.id}';renderSuperAdmin()">
+            <div style="font-size:36px;margin-bottom:12px;color:${b.accent}">${b.emoji}</div>
+            <div class="display" style="font-size:20px">${b.name}</div>
+          </div>`).join('')}
+        </div>`;
+    } else {
+      mainHTML = renderCustomizeEditor();
+    }
+  }
+
+  if(superSection==='analytics') {
+    mainHTML = `
+      <h1 class="display" style="font-size:42px;margin-bottom:36px">ANALYTICS</h1>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        ${BUSINESSES.map(b=>{ const conf=b.bookings.filter(x=>x.status==='confirmed').length; const pend=b.bookings.filter(x=>x.status==='pending').length; const rev=b.bookings.filter(x=>x.status==='confirmed').reduce((a,bk)=>{const sv=b.services.find(x=>x.name===bk.service);return a+(sv?.price||0);},0); const tot=b.bookings.length||1; return `
+          <div class="glass" style="padding:28px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+              <span style="font-size:28px;color:${b.accent}">${b.emoji}</span>
+              <div><div class="display" style="font-size:24px">${b.fullName}</div><div style="font-size:13px;color:rgba(255,255,255,.3)">/${b.slug}</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px">
+              ${[['Total',b.bookings.length,'📊'],['Confirmadas',conf,'✅'],['Pendientes',pend,'⏳'],['Ingresos','$'+rev.toLocaleString(),'💰']].map(([l,v,ic])=>`<div style="text-align:center;background:rgba(255,255,255,.03);border-radius:12px;padding:16px 8px"><div style="font-size:22px;margin-bottom:6px">${ic}</div><div class="display" style="font-size:28px;color:${b.accent}">${v}</div><div style="font-size:11px;color:rgba(255,255,255,.3)">${l}</div></div>`).join('')}
+            </div>
+            <div style="margin-top:4px"><div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.3);margin-bottom:8px"><span>Tasa de éxito</span><span>${Math.round(conf/tot*100)}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${conf/tot*100}%;background:linear-gradient(90deg,${b.accent},${b.accent}99)"></div></div></div>
+          </div>`; }).join('')}
+      </div>`;
+  }
+
+  $('superAdminMain').innerHTML = `<div class="anim-fadeUp">${mainHTML}</div>`;
+}
+
+function superBizTileHTML(b, i) {
+  return `<div class="biz-card" style="animation:fadeUp .7s var(--ease) ${i*.06}s both">
+    <div style="height:120px;position:relative;overflow:hidden">
+      <img src="${b.heroImg}" style="width:100%;height:100%;object-fit:cover;filter:brightness(.28) saturate(.5)"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent,var(--surface))"></div>
+      <div style="position:absolute;top:12px;right:12px;font-size:10px;background:${b.active?'rgba(74,222,128,.14)':'rgba(239,68,68,.1)'};color:${b.active?'#4ade80':'#ef4444'};border:1px solid ${b.active?'rgba(74,222,128,.3)':'rgba(239,68,68,.25)'};border-radius:100px;padding:3px 10px;font-weight:600">${b.active?'● ACTIVO':'○ INACTIVO'}</div>
+      <div style="position:absolute;bottom:14px;left:16px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:20px;color:${b.accent}">${b.emoji}</span>
+        <span class="display" style="font-size:22px;color:#fff">${b.name}</span>
+      </div>
+    </div>
+    <div style="padding:14px 18px 18px">
+      <div style="font-size:12px;color:rgba(255,255,255,.3);margin-bottom:12px">/${b.slug} · ${b.bookings.length} reservas</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" onclick="showPage('biz',{bizId:'${b.id}'})">👁</button>
+        <button class="btn btn-sm" style="flex:2;justify-content:center;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.25);color:var(--gold)" onclick="superSection='customize';customizeBizId='${b.id}';renderSuperAdmin()">🎨 Edit</button>
+        <button class="btn ${b.active?'btn-danger':'btn-success'} btn-sm" style="flex:1;justify-content:center" onclick="toggleBizActive('${b.id}')">${b.active?'Off':'On'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleBizActive(bizId){ const b=getBiz(bizId); b.active=!b.active; renderSuperAdmin(); }
+
+// ── CUSTOMIZE EDITOR ──
+let customizeTab = 'brand';
+function renderCustomizeEditor() {
+  const biz = getBiz(customizeBizId);
+  const TABS = [{k:'brand',label:'🏷 Marca'},{k:'hero',label:'🖼 Hero'},{k:'accent',label:'🎨 Acento'},{k:'services',label:'⚙️ Servicios'}];
+  const PRESETS = [
+    {name:'Gold Premier',accent:'#D4AF37',accentRgb:'212,175,55'},
+    {name:'Electric Blue',accent:'#007FFF',accentRgb:'0,127,255'},
+    {name:'Sky Blue',accent:'#3DA9FF',accentRgb:'61,169,255'},
+    {name:'Emerald',accent:'#10B981',accentRgb:'16,185,129'},
+    {name:'Amethyst',accent:'#A78BFA',accentRgb:'167,139,250'},
+    {name:'Rose Gold',accent:'#F472B6',accentRgb:'244,114,182'},
+    {name:'Crimson',accent:'#EF4444',accentRgb:'239,68,68'},
+    {name:'Silver',accent:'#94A3B8',accentRgb:'148,163,184'},
+  ];
+
+  let tabContent = '';
+
+  if(customizeTab==='brand') {
+    tabContent = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px">
+        <div style="grid-column:1/-1"><span class="inp-label">Nombre completo</span><input class="inp" value="${biz.fullName}" onchange="getBiz('${biz.id}').fullName=this.value"/></div>
+        <div><span class="inp-label">Nombre corto</span><input class="inp" value="${biz.name}" onchange="getBiz('${biz.id}').name=this.value"/></div>
+        <div><span class="inp-label">Slug URL</span><input class="inp" value="${biz.slug}" onchange="getBiz('${biz.id}').slug=this.value.toLowerCase().replace(/\\s/g,'')"/><p style="font-size:10px;color:rgba(255,255,255,.2);margin-top:4px">ianbook.app/${biz.slug}</p></div>
+        <div><span class="inp-label">Emoji / Símbolo</span><input class="inp" value="${biz.emoji}" style="font-size:22px;text-align:center" onchange="getBiz('${biz.id}').emoji=this.value"/></div>
+        <div><span class="inp-label">Categoría</span><select class="inp" onchange="getBiz('${biz.id}').category=this.value">${['Barbería','Gimnasio','Odontología','Spa','Tatuaje','Coaching','Consultorio','Estética'].map(c=>`<option ${biz.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+        <div style="grid-column:1/-1"><span class="inp-label">Tagline</span><input class="inp" value="${biz.tagline}" onchange="getBiz('${biz.id}').tagline=this.value"/></div>
+      </div>`;
+  }
+
+  if(customizeTab==='hero') {
+    tabContent = `
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:640px">
+        <div><span class="inp-label">Título Hero</span><textarea class="inp" rows="3" style="resize:none;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.05em" onchange="getBiz('${biz.id}').headline=this.value">${biz.headline}</textarea></div>
+        <div><span class="inp-label">URL Imagen Hero</span><input class="inp" value="${biz.heroImg}" onchange="getBiz('${biz.id}').heroImg=this.value;document.getElementById('heroPreview').src=this.value"/>
+          <img id="heroPreview" src="${biz.heroImg}" style="margin-top:12px;width:100%;height:160px;object-fit:cover;border-radius:12px;opacity:.8"/>
+        </div>
+      </div>`;
+  }
+
+  if(customizeTab==='accent') {
+    tabContent = `
+      <p class="muted" style="margin-bottom:22px;font-size:14px">El color de acento define toda la personalidad visual del negocio</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px;max-width:620px">
+        ${PRESETS.map(p=>`<div class="preset-swatch ${biz.accent===p.accent?'active-preset':''}" onclick="applyAccentPreset('${biz.id}','${p.accent}','${p.accentRgb}')">
+          <div style="width:48px;height:48px;border-radius:50%;background:${p.accent};box-shadow:0 4px 16px ${p.accent}66"></div>
+          <div style="font-size:12px;font-weight:600;color:${biz.accent===p.accent?'#fff':'rgba(255,255,255,.5)'};text-align:center">${p.name}</div>
+          ${biz.accent===p.accent?`<div style="font-size:10px;color:var(--gold);text-align:center">✦ Activo</div>`:''}
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;max-width:640px;margin-bottom:24px">
+        <div><span class="inp-label">Custom</span><input type="color" value="${biz.accent}" oninput="applyAccentPreset('${biz.id}',this.value,hexToRgb(this.value))" style="width:56px;height:48px;border:none;border-radius:10px;cursor:pointer;background:none;padding:2px"/></div>
+        <div style="flex:1"><span class="inp-label">Hex</span><input class="inp" value="${biz.accent}" oninput="applyAccentPreset('${biz.id}',this.value,hexToRgb(this.value))" placeholder="#D4AF37"/></div>
+      </div>
+      <div style="padding:18px;background:rgba(${biz.accentRgb},.06);border:1px solid rgba(${biz.accentRgb},.2);border-radius:12px;max-width:500px">
+        <div style="color:${biz.accent};font-weight:700;margin-bottom:12px">Preview</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="btn btn-gold" style="background:${biz.accent};color:#0a0800">Botón</button>
+          <button class="btn" style="background:transparent;border:1.5px solid ${biz.accent};color:${biz.accent}">Outline</button>
+          <span class="display" style="font-size:32px;color:${biz.accent}">$350</span>
+        </div>
+      </div>`;
+  }
+
+  if(customizeTab==='services') {
+    tabContent = `
+      <p class="muted" style="margin-bottom:18px;font-size:14px">Edita los servicios del negocio</p>
+      <div id="svcEditList" style="max-width:700px">
+        ${biz.services.map((svc,i)=>`
+          <div class="glass" style="padding:16px 20px;margin-bottom:10px;display:grid;grid-template-columns:52px 1fr 90px 80px 36px;gap:12px;align-items:center;border-radius:12px">
+            <input class="inp" value="${svc.icon}" style="font-size:20px;text-align:center;padding:6px 4px" onchange="getBiz('${biz.id}').services[${i}].icon=this.value"/>
+            <input class="inp" value="${svc.name}" placeholder="Nombre" onchange="getBiz('${biz.id}').services[${i}].name=this.value"/>
+            <input class="inp" type="number" value="${svc.price}" placeholder="$" onchange="getBiz('${biz.id}').services[${i}].price=Number(this.value)"/>
+            <input class="inp" type="number" value="${svc.duration}" placeholder="min" onchange="getBiz('${biz.id}').services[${i}].duration=Number(this.value)"/>
+            <button class="btn btn-danger btn-sm" style="padding:6px;width:34px;height:34px;justify-content:center" onclick="getBiz('${biz.id}').services.splice(${i},1);renderSuperAdmin()">🗑</button>
+          </div>`).join('')}
+      </div>
+      <button class="btn btn-outline btn-sm" style="border-style:dashed;margin-top:8px" onclick="getBiz('${biz.id}').services.push({id:'sv'+Date.now(),name:'Nuevo Servicio',price:0,duration:30,desc:'',icon:'✦'});renderSuperAdmin()">+ Agregar Servicio</button>`;
+  }
+
+  return `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:32px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="customizeBizId=null;renderSuperAdmin()">← Negocios</button>
+      <div style="flex:1;display:flex;align-items:center;gap:10px">
+        <span style="font-size:20px;color:${biz.accent}">${biz.emoji}</span>
+        <span class="display" style="font-size:24px">${biz.name}</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="showPage('biz',{bizId:'${biz.id}'})">👁 Preview</button>
+      <button class="btn btn-gold" onclick="showSavedToast()">✓ Guardado</button>
+    </div>
+    <div style="display:flex;gap:4px;background:rgba(255,255,255,.04);padding:4px;border-radius:12px;width:fit-content;margin-bottom:32px">
+      ${TABS.map(t=>`<button onclick="customizeTab='${t.k}';renderSuperAdmin()" style="background:${customizeTab===t.k?'rgba(212,175,55,.12)':'transparent'};border:${customizeTab===t.k?'1px solid rgba(212,175,55,.25)':'1px solid transparent'};color:${customizeTab===t.k?'var(--gold)':'rgba(255,255,255,.4)'};border-radius:8px;padding:9px 18px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;font-size:14px;white-space:nowrap;transition:all .2s">${t.label}</button>`).join('')}
+    </div>
+    <div style="animation:fadeIn .4s ease">${tabContent}</div>
+    <div style="margin-top:32px;display:flex;gap:12px;padding-top:24px;border-top:1px solid var(--border)">
+      <button class="btn btn-gold btn-lg" onclick="showSavedToast()">✓ Guardar Cambios</button>
+      <button class="btn btn-outline" onclick="showPage('biz',{bizId:'${biz.id}'})">👁 Ver Landing</button>
+    </div>`;
+}
+
+function applyAccentPreset(bizId, accent, accentRgb){
+  const biz = getBiz(bizId);
+  biz.accent = accent;
+  biz.accentRgb = accentRgb;
+  renderSuperAdmin();
+}
+
+function hexToRgb(hex){
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+function showSavedToast(){
+  const toast = document.createElement('div');
+  toast.textContent = '✓ Cambios guardados';
+  toast.style.cssText = 'position:fixed;bottom:32px;right:32px;background:linear-gradient(135deg,#D4AF37,#FFD966);color:#0a0800;padding:14px 24px;border-radius:10px;font-weight:700;font-size:14px;z-index:9999;animation:fadeUp .4s ease;box-shadow:0 8px 24px rgba(212,175,55,.4)';
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(), 2800);
+}
+
+// ── ADD BIZ MODAL ──
+function openAddBizModal(){
+  $('genericModalContent').innerHTML = `
+    <button class="modal-x" onclick="closeGenericModal()">✕</button>
+    <h2 class="display" style="font-size:30px;margin-bottom:28px">NUEVO NEGOCIO</h2>
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:14px;margin-bottom:14px">
+      <div><span class="inp-label">Emoji</span><input class="inp" id="nbEmoji" value="✦" style="font-size:22px;text-align:center"/></div>
+      <div><span class="inp-label">Nombre *</span><input class="inp" id="nbName" placeholder="Mi Negocio" oninput="$('nbSlug').value=this.value.toLowerCase().replace(/\\s+/g,'')"/></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+      <div><span class="inp-label">Slug URL *</span><input class="inp" id="nbSlug" placeholder="minegocio"/><p style="font-size:10px;color:rgba(255,255,255,.2);margin-top:4px">ianbook.app/<span id="slugPreview">minegocio</span></p></div>
+      <div><span class="inp-label">Categoría</span><select class="inp" id="nbCat">${['Barbería','Gimnasio','Odontología','Spa','Tatuaje','Coaching','Consultorio','Estética'].map(c=>`<option>${c}</option>`).join('')}</select></div>
+    </div>
+    <div style="margin-bottom:14px"><span class="inp-label">Tagline</span><input class="inp" id="nbTagline" placeholder="Tu eslogan aquí"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px">
+      <div><span class="inp-label">Email Admin *</span><input class="inp" id="nbEmail" type="email" placeholder="admin@negocio.com"/></div>
+      <div><span class="inp-label">Contraseña Admin *</span><input class="inp" id="nbPass" type="password" placeholder="••••••••"/></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="closeGenericModal()">Cancelar</button>
+      <button class="btn btn-gold" style="flex:2;justify-content:center" onclick="doAddBiz()">+ Crear Negocio</button>
+    </div>`;
+  $('genericModal').style.display = 'flex';
+  $('nbSlug').addEventListener('input', ()=>{ const sp=$('slugPreview'); if(sp)sp.textContent=$('nbSlug').value||'minegocio'; });
+}
+
+function doAddBiz(){
+  const name=$('nbName').value, slug=$('nbSlug').value, cat=$('nbCat').value, tagline=$('nbTagline').value, emoji=$('nbEmoji').value, email=$('nbEmail').value, pass=$('nbPass').value;
+  if(!name||!slug||!email||!pass) return;
+  BUSINESSES.push({
+    id:slug, slug, name, fullName:name, tagline:tagline||'Premium Service', headline:`Bienvenido a\n${name}`, category:cat, emoji, active:true, accent:'#D4AF37', accentRgb:'212,175,55',
+    heroImg:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80',
+    services:[{id:'sv1',name:'Servicio Principal',price:300,duration:60,desc:'Descripción del servicio',icon:'✦'}],
+    staff:[{id:'st1',name:'Profesional',title:'Especialista',emoji:'◉',rating:5.0,cuts:0}],
+    gallery:['https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80'],
+    reviews:[],
+    schedule:{Mon:['09:00','10:00','11:00','14:00','15:00','16:00'],Tue:['09:00','10:00','11:00','14:00','15:00','16:00'],Wed:['09:00','10:00','11:00','14:00','15:00','16:00'],Thu:['09:00','10:00','11:00','14:00','15:00','16:00'],Fri:['09:00','10:00','11:00','14:00','15:00','16:00'],Sat:['10:00','11:00','12:00'],Sun:[]},
+    bookings:[],
+    admin:{email,password:pass}
+  });
+  closeGenericModal();
+  renderSuperAdmin();
+  showSavedToast();
+}
+
+// ── START ──
+init();
+</script>
+</body>
+</html>
